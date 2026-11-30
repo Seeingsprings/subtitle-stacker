@@ -1,6 +1,6 @@
-# Subtitle Stacker | 电影字幕纵向拼接
+# Subtitle Stacker | 电影字幕纵向拼接 Skill
 
-一个用于电影、电视剧字幕截图拼接的开源 Agent Skill，也是一款可独立运行的 Python 工具。
+**Subtitle Stacker 是一个开源 Agent Skill**，适用于 Claude Code、Codex 和支持 Skill 安装的 ChatGPT，也可作为独立 Python 工具运行。
 
 将多张连续影视截图纵向拼成一张字幕长图，自动定位字幕区域，并在执行前确认台词顺序。保留第一张完整电影画面，其余截图只保留字幕区域；不重绘画面，不改写台词。
 

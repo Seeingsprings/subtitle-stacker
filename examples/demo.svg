@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="400" viewBox="0 0 920 400" font-family="sans-serif">
+<rect width="920" height="400" rx="16" fill="#111827"/>
+<g fill="#f8fafc" font-size="18" font-weight="bold"><text x="30" y="35">Input screenshots</text><text x="555" y="35">Stacked output</text></g>
+<g fill="#344960" stroke="#7991a8"><rect x="30" y="56" width="280" height="95" rx="4"/><rect x="30" y="164" width="280" height="95" rx="4"/><rect x="30" y="272" width="280" height="95" rx="4"/></g>
+<g fill="#a2b7c9"><circle cx="170" cy="90" r="18"/><circle cx="170" cy="198" r="18"/><circle cx="170" cy="306" r="18"/></g>
+<g fill="#0f172a"><path d="M30 119h280v32H30zM30 227h280v32H30zM30 335h280v32H30z"/></g>
+<g fill="white" font-size="14" text-anchor="middle"><text x="170" y="140">One frame tells a story.</text><text x="170" y="248">The next line continues it.</text><text x="170" y="356">Keep the whole conversation.</text></g>
+<path d="M360 200h110m-20-20 20 20-20 20" fill="none" stroke="#d2dbe5" stroke-width="4" stroke-linecap="round"/>
+<g transform="translate(555 56)"><rect width="330" height="155" rx="4" fill="#344960"/><circle cx="165" cy="60" r="34" fill="#a2b7c9"/><rect y="120" width="330" height="35" fill="#0f172a"/><rect y="155" width="330" height="35" fill="#172339"/><rect y="190" width="330" height="35" fill="#0f172a"/><g fill="white" font-size="15" text-anchor="middle"><text x="165" y="143">One frame tells a story.</text><text x="165" y="178">The next line continues it.</text><text x="165" y="213">Keep the whole conversation.</text></g></g>
+<text x="555" y="318" fill="#b6c5d4" font-size="13">Illustration only · original artwork</text>
+</svg>

@@ -5,7 +5,13 @@
 Turn movie screenshots into clean subtitle stacks, without redrawing the original frames.  
 把连续影视截图拼成字幕长图，不重绘画面、不改写台词。
 
-![Real screenshot example / 实际截图示例](examples/real-example-output.png)
+## How it works | 拼接原理
+
+![Subtitle stacking workflow / 字幕拼接流程示意图](examples/demo.svg)
+
+## Real example | 真实影视截图示例
+
+![Real screenshot example / 实际截图拼接效果](examples/real-example-output.png)
 
 [Download v0.1.0](https://github.com/Seeingsprings/subtitle-stacker/releases/tag/v0.1.0) · [MIT License](LICENSE)
 

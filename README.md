@@ -11,7 +11,17 @@ Turn movie screenshots into clean subtitle stacks, without redrawing the origina
 
 ## Real example | 真实影视截图示例
 
-![Real screenshot example / 实际截图拼接效果](examples/real-example-output.png)
+### Input | 四张原始截图
+
+*Interstellar (2014) · 星际穿越 — 4 screenshots, in reading order / 按从左到右、从上到下的顺序排列。*
+
+![Four input screenshots from Interstellar / 星际穿越四张原始截图](examples/interstellar-inputs.jpg)
+
+### Output | 一张完整拼接图
+
+Keep the first video frame, remove outer black borders, and stack the next three subtitle strips. / 保留第一张完整电影画面，去除外围黑边，依次拼接后三张字幕条带。
+
+![Stacked subtitle output / 星际穿越四句台词拼接成品](examples/interstellar-output.png)
 
 [Download v0.1.0](https://github.com/Seeingsprings/subtitle-stacker/releases/tag/v0.1.0) · [MIT License](LICENSE)
 
@@ -80,7 +90,7 @@ For exact crops, replace `--strip-height 145` with `--crops full,800:1080,800:10
 
 Subtitle Stacker 是一个开源 Agent Skill，也是一款可独立运行的 Python 工具。它把连续的电影或剧集截图纵向拼成一张长图：第一张默认完整保留，后续截图只保留字幕区域，按上传顺序拼接，统一宽度并输出 PNG。它直接裁剪和拼接原始像素，不使用生成式 AI 重绘画面或字幕。
 
-上方示例使用了用户提供并明确同意公开展示的影视截图：第一张保留完整画面，第二、第三张只保留底部字幕条带。影视画面的权利仍归相应权利人所有。
+上方示例使用了用户提供并明确同意公开展示的《星际穿越》截图：第一张保留完整电影画面并去除外围黑边，第二至第四张只保留底部字幕条带。影视画面的权利仍归相应权利人所有。
 
 ### 导入 AI Agent
 

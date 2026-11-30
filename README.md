@@ -34,114 +34,74 @@ Agent 工作流程：上传截图 → 自动检查字幕位置 → 展示拼接�
 
 ![星际穿越四句台词拼接成品](examples/interstellar-output.png)
 
-## 安装
+## 安装 Agent Skill
 
-### 方法一：通过 npx 一键安装（推荐）
+根据你使用的工具选择一种安装方式即可，不需要重复安装。如果只想使用 Python，请直接查看[独立命令行工具](#独立命令行工具)。
 
-先安装 [Node.js](https://nodejs.org/)（包含 npx）和 [Git](https://git-scm.com/downloads)，然后在终端中运行：
+| 使用环境 | 推荐安装方式 |
+| --- | --- |
+| Claude Code、Codex 等本地 Agent | npx 一键安装 |
+| ChatGPT | 上传 Skill ZIP |
+| 不使用 npx 的本地 Agent | Git 克隆或手动解压 |
+
+### 方式一：npx 一键安装（推荐）
+
+适用于 Windows、macOS 和 Linux 上的 Claude Code、Codex 等受支持的 Agent。先安装 [Node.js](https://nodejs.org/)（含 npx）和 [Git](https://git-scm.com/downloads)，然后运行：
 
 ```bash
 npx skills add https://github.com/Seeingsprings/subtitle-stacker.git --skill subtitle-stacker -g
 ```
 
-适用于 macOS、Linux 和 Windows。
+按提示选择 Agent，[Skills CLI](https://github.com/vercel-labs/skills) 会安装到对应目录。`-g` 为用户级安装；只在当前项目中使用时可省略。
 
-按照提示选择 Claude Code、Codex 或其他受支持的 Agent。[Skills CLI](https://github.com/vercel-labs/skills) 会将技能安装到对应的目录。
+### 方式二：ChatGPT 上传 ZIP
 
-`-g` 表示全局安装。如果只希望在当前项目中使用，可以省略该参数。
+1. [下载 subtitle-stacker-skill-v0.2.0.zip](https://github.com/Seeingsprings/subtitle-stacker/releases/download/v0.2.0/subtitle-stacker-skill-v0.2.0.zip)（无需解压）。
+2. 在支持 Skills 的 ChatGPT 中打开 **Plugins → Skills → Add → Upload from your computer**。
+3. 上传 ZIP，按提示完成安装。
 
-### 方法二：通过 Git 克隆
+功能可用性取决于账号及工作区设置。参阅 [ChatGPT Skills 官方文档](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)。
 
-根据操作系统和使用的 Agent，选择对应的安装命令。
+### 方式三：Git 克隆或手动安装
 
-#### macOS / Linux（终端）
+不想使用 npx 时，任选一种方式获取技能文件夹：
 
-Claude Code：
+- 下载[项目源码 ZIP](https://github.com/Seeingsprings/subtitle-stacker/archive/refs/heads/main.zip)，解压并将文件夹重命名为 `subtitle-stacker`。
+- 或安装 Git 后，在终端或 PowerShell 中运行：
 
-```bash
-mkdir -p ~/.claude/skills
-git clone https://github.com/Seeingsprings/subtitle-stacker.git ~/.claude/skills/subtitle-stacker
-```
+  ```bash
+  git clone https://github.com/Seeingsprings/subtitle-stacker.git
+  ```
 
-Codex：
-
-```bash
-mkdir -p ~/.agents/skills
-git clone https://github.com/Seeingsprings/subtitle-stacker.git ~/.agents/skills/subtitle-stacker
-```
-
-#### Windows（PowerShell）
-
-Claude Code：
-
-```powershell
-New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-git clone https://github.com/Seeingsprings/subtitle-stacker.git "$HOME\.claude\skills\subtitle-stacker"
-```
-
-Codex：
-
-```powershell
-New-Item -ItemType Directory -Force "$HOME\.agents\skills" | Out-Null
-git clone https://github.com/Seeingsprings/subtitle-stacker.git "$HOME\.agents\skills\subtitle-stacker"
-```
-
-### 方法三：手动安装
-
-1. [下载本项目的 ZIP 文件](https://github.com/Seeingsprings/subtitle-stacker/archive/refs/heads/main.zip)并解压。
-2. 将解压后的文件夹重命名为 `subtitle-stacker`。
-3. 将文件夹复制到对应 Agent 的个人技能目录。
+将整个 `subtitle-stacker` 文件夹复制到对应的个人技能目录（目录不存在时先创建）：
 
 | Agent | macOS / Linux | Windows |
 | --- | --- | --- |
 | Claude Code | `~/.claude/skills/` | `%USERPROFILE%\.claude\skills\` |
 | Codex | `~/.agents/skills/` | `%USERPROFILE%\.agents\skills\` |
 
-4. 确保技能文件夹中至少包含以下文件：
+确保最终目录结构至少包含以下文件，避免只复制 `SKILL.md`：
 
 ```text
 subtitle-stacker/
-├── SKILL.md                 # 技能定义文件
-├── README.md                # 项目说明
-├── requirements.txt         # Python 依赖
+├── SKILL.md
+├── requirements.txt
 └── scripts/
-    ├── stack_subtitles.py   # 字幕拼接脚本
-    └── subtitle_detection.py # OCR 辅助定位
+    ├── stack_subtitles.py
+    └── subtitle_detection.py
 ```
-
-注意：不要只复制 `SKILL.md`，拼接脚本及依赖文件也需要保留。
-
-### 在 ChatGPT 中安装
-
-如果你的 ChatGPT 账号或工作区支持 Skills：
-
-1. [下载 subtitle-stacker-skill-v0.2.0.zip](https://github.com/Seeingsprings/subtitle-stacker/releases/download/v0.2.0/subtitle-stacker-skill-v0.2.0.zip)（[Release 发布页](https://github.com/Seeingsprings/subtitle-stacker/releases/tag/v0.2.0)）。
-2. 打开 ChatGPT 的 Plugins（插件）页面。
-3. 选择 Skills。
-4. 点击 Add → Upload from your computer。
-5. 上传 ZIP 文件，按照提示完成安装。
-
-具体功能的可用性取决于账号及工作区设置。
-
-参阅：[ChatGPT Skills 官方文档](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)。
 
 ### 验证安装
 
-安装完成后，如果技能没有出现，请重新加载技能或重启 Agent。
+安装完成后，如未发现技能，请重新加载技能或重启 Agent。
 
 | Agent | 调用方式 |
 | --- | --- |
 | Claude Code | `/subtitle-stacker` |
 | Codex | `$subtitle-stacker` |
-| ChatGPT | 通过 `@` 选择技能，或直接要求使用该技能 |
+| ChatGPT | 通过 `@` 选择技能，或要求使用 subtitle-stacker |
 
-运行拼接脚本需要 Python 3.9 或以上版本（推荐使用较新的受支持版本）、Pillow，以及 Agent 读取图片和执行脚本的权限。
-
-如果执行环境缺少 Pillow，请在技能目录下安装依赖：
-
-```bash
-python -m pip install -r requirements.txt
-```
+Agent 执行拼接脚本需要 Python 3.9 或以上版本、Pillow，并能够读取图片和执行代码。若其执行环境缺少 Pillow，在技能目录运行 `python -m pip install -r requirements.txt`。使用 Agent 视觉分析或手动裁剪不需要安装 Tesseract；仅命令行 OCR 模式需要它。
 
 ## 使用
 
@@ -179,58 +139,43 @@ first.png、second.png、third.png、fourth.png，
 输出 result.png。
 ```
 
-## 不使用 Agent：通过 Python 命令行运行
+## 独立命令行工具
 
-Subtitle Stacker 也可以作为独立的 Python 工具使用，无需安装任何 AI Agent。
+不使用 AI Agent 时，可直接运行 Python 脚本。先安装 [Python 3.9 或以上版本](https://www.python.org/downloads/)（推荐使用较新的受支持版本），按[方式三](#方式三git-克隆或手动安装)克隆或解压项目源码，进入 `subtitle-stacker` 目录，无需复制到 Agent 的技能目录。
 
-请先安装：
+### 第一步：安装 Python 依赖
 
-- [Git](https://git-scm.com/downloads)
-- [Python 3.9 或以上版本](https://www.python.org/downloads/)
-
-### macOS / Linux
-
-在终端中运行：
+**macOS / Linux（终端）：**
 
 ```bash
-git clone https://github.com/Seeingsprings/subtitle-stacker.git
-cd subtitle-stacker
-
 python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
-将截图放入项目目录，然后运行：
+**Windows（PowerShell）：**
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+以下命令通用于各平台的已激活虚拟环境。如果 PowerShell 限制了激活脚本，可跳过激活步骤，将下文所有 `python` 命令替换为 `.\.venv\Scripts\python.exe`（包括安装依赖的命令），无需更改执行策略。
+
+### 第二步：运行拼接
+
+将截图放在项目目录下，按台词顺序依次指定文件名（含空格的路径请加引号）。
 
 ```bash
-.venv/bin/python scripts/stack_subtitles.py first.png second.png third.png fourth.png --strip-height 145 -o result.png
+python scripts/stack_subtitles.py first.png second.png third.png fourth.png --strip-height 145 --confirm-order -o result.png
 ```
 
-### Windows
-
-在 PowerShell 中运行：
-
-```powershell
-git clone https://github.com/Seeingsprings/subtitle-stacker.git
-cd subtitle-stacker
-
-py -3 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-
-将截图放入项目目录，然后运行：
-
-```powershell
-.\.venv\Scripts\python.exe scripts\stack_subtitles.py first.png second.png third.png fourth.png --strip-height 145 -o result.png
-```
-
-运行完成后，项目目录中将生成 `result.png`。
-
-图片文件名的排列顺序即最终拼接顺序。如果文件路径包含空格，请使用引号。
+后续每张截图默认从底部保留 145 像素，可根据原图调整。确认顺序后生成 `result.png`。如果希望根据字幕实际位置自动估计裁剪范围，请使用以下可选的 OCR 模式。
 
 ### 自动定位字幕（可选 OCR）
 
-如果不使用具备图像分析能力的 Agent，也可以通过本地 [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) 自动估计字幕范围。OCR 只用于定位和显示参考文字，不会重新生成字幕，也不会自动改变图片顺序。
+如果不使用具备图像分析能力的 Agent，也可以通过本地 [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) 自动估计字幕范围。OCR 只用于定位和显示参考文字，不会重绘字幕，也不会改变图片顺序。
 
 安装 Tesseract 及所需语言包（[官方安装说明](https://tesseract-ocr.github.io/tessdoc/Installation.html)）：
 
@@ -238,25 +183,16 @@ py -3 -m venv .venv
 - Debian / Ubuntu：`sudo apt install tesseract-ocr tesseract-ocr-eng tesseract-ocr-chi-sim tesseract-ocr-chi-tra`
 - Windows：参考官方安装说明中列出的安装程序，安装后将 Tesseract 可执行文件所在目录加入 PATH，并安装所需语言数据。
 
-运行 `tesseract --list-langs` 检查已安装的语言包；简体中文为 `chi_sim`，繁体中文为 `chi_tra`，英文为 `eng`。默认使用已安装的中英文语言包。
+运行 `tesseract --list-langs` 检查语言包；简体中文为 `chi_sim`，繁体中文为 `chi_tra`，英文为 `eng`。默认使用已安装的中英文语言包。
 
-**macOS / Linux：**
+先预览顺序和裁剪范围，再确认并生成：
 
 ```bash
-.venv/bin/python scripts/stack_subtitles.py first.png second.png third.png fourth.png --auto --plan
-.venv/bin/python scripts/stack_subtitles.py first.png second.png third.png fourth.png --auto -o result.png
+python scripts/stack_subtitles.py first.png second.png third.png fourth.png --auto --plan
+python scripts/stack_subtitles.py first.png second.png third.png fourth.png --auto -o result.png
 ```
 
-**Windows（PowerShell）：**
-
-```powershell
-.\.venv\Scripts\python.exe scripts\stack_subtitles.py first.png second.png third.png fourth.png --auto --plan
-.\.venv\Scripts\python.exe scripts\stack_subtitles.py first.png second.png third.png fourth.png --auto -o result.png
-```
-
-第一条命令只显示拟定顺序和建议裁剪区间，不生成图片。第二条命令在保存前列出同样的方案，等待输入 `yes` 或「确认」；其他输入取消执行。如需显式选择简体中英文，可增加 `--ocr-lang chi_sim+eng`。
-
-请检查建议范围是否包含完整字幕；如果检测结果不可靠，程序会拒绝自动生成，或需要你改用 `--crops` 指定准确区间。手动模式也可以增加 `--confirm-order` 在生成前确认顺序，无需安装 Tesseract。
+第一条命令只展示方案，不生成图片；第二条命令在保存前等待输入 `yes` 或「确认」，其他输入会取消。需要指定简体中文和英文时，增加 `--ocr-lang chi_sim+eng`。如果 OCR 结果不可靠，请检查原图并改用 `--crops`。
 
 ### 参数说明
 

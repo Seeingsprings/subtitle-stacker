@@ -2,30 +2,37 @@
 
 一个用于电影、电视剧字幕截图拼接的开源 Agent Skill，也是一款可独立运行的 Python 工具。
 
-将多张连续影视截图纵向拼成一张字幕长图，保留第一张完整电影画面，其余截图只保留字幕区域。不重绘画面，不改写台词。
+将多张连续影视截图纵向拼成一张字幕长图，自动定位字幕区域，并在执行前确认台词顺序。保留第一张完整电影画面，其余截图只保留字幕区域；不重绘画面，不改写台词。
 
-[下载 v0.1.0](https://github.com/Seeingsprings/subtitle-stacker/releases/tag/v0.1.0) · [MIT License](LICENSE)
+[下载 v0.2.0](https://github.com/Seeingsprings/subtitle-stacker/releases/tag/v0.2.0) · [MIT License](LICENSE)
 
-## How it works | 拼接原理
+## 功能特点
 
-![Subtitle stacking workflow / 字幕拼接流程示意图](examples/demo.svg)
+- **自动定位字幕**：分析每张截图的字幕位置，独立计算裁剪范围，尽量保留完整的中英文及多行字幕。
+- **执行前确认顺序**：先展示拟定的从上到下拼接顺序，等待用户明确确认；调整顺序后重新确认。
+- 首图保留完整电影画面，仅在明确判断为外围留边时裁切。
+- 保留原始图像和字幕，等比例统一宽度，输出 PNG。
+- 支持 Agent 视觉分析，也支持独立命令行的可选本地 OCR 自动定位和手动裁剪。
 
-## Real example | 真实影视截图示例
+## 拼接原理
 
-### Input | 四张原始截图
+![字幕拼接流程示意图](examples/demo.svg)
 
-*Interstellar (2014) · 星际穿越 — 4 screenshots, in reading order / 按从左到右、从上到下的顺序排列。*
+Agent 工作流程：上传截图 → 自动检查字幕位置 → 展示拼接顺序 → 等待用户确认 → 精确裁剪拼接 → 输出 PNG。
 
-![Four input screenshots from Interstellar / 星际穿越四张原始截图](examples/interstellar-inputs.jpg)
+## 真实影视截图示例
 
-### Output | 一张完整拼接图
+### 输入：四张原始截图
 
-Keep the first video frame, remove outer black borders, and stack the next three subtitle strips. / 保留第一张完整电影画面，去除外围黑边，依次拼接后三张字幕条带。
+以《星际穿越》（Interstellar，2014）为例，四张截图按从左到右、从上到下的顺序排列。
 
-![Stacked subtitle output / 星际穿越四句台词拼接成品](examples/interstellar-output.png)
+![星际穿越四张原始截图](examples/interstellar-inputs.jpg)
 
+### 输出：一张完整拼接图
 
+保留第一张完整电影画面，裁去明确的外围留边，依次拼接后三张字幕条带。
 
+![星际穿越四句台词拼接成品](examples/interstellar-output.png)
 
 ## 安装
 
@@ -98,7 +105,8 @@ subtitle-stacker/
 ├── README.md                # 项目说明
 ├── requirements.txt         # Python 依赖
 └── scripts/
-    └── stack_subtitles.py   # 字幕拼接脚本
+    ├── stack_subtitles.py   # 字幕拼接脚本
+    └── subtitle_detection.py # OCR 辅助定位
 ```
 
 注意：不要只复制 `SKILL.md`，拼接脚本及依赖文件也需要保留。
@@ -107,7 +115,7 @@ subtitle-stacker/
 
 如果你的 ChatGPT 账号或工作区支持 Skills：
 
-1. 前往 [Release 发布页](https://github.com/Seeingsprings/subtitle-stacker/releases/tag/v0.1.0)，下载 Skill ZIP 文件。
+1. [下载 subtitle-stacker-skill-v0.2.0.zip](https://github.com/Seeingsprings/subtitle-stacker/releases/download/v0.2.0/subtitle-stacker-skill-v0.2.0.zip)（[Release 发布页](https://github.com/Seeingsprings/subtitle-stacker/releases/tag/v0.2.0)）。
 2. 打开 ChatGPT 的 Plugins（插件）页面。
 3. 选择 Skills。
 4. 点击 Add → Upload from your computer。
@@ -147,6 +155,8 @@ python -m pip install -r requirements.txt
 第一张保留完整电影画面，后续图片只保留字幕区域，
 最终输出一张 PNG 图片。
 ```
+
+Agent 会先判断每张字幕的实际位置，并列出字幕片段或截图编号。例如：第 1 张保留完整电影画面，第 2 至第 4 张只保留字幕。请回复「确认」后再生成图片；若顺序不对，直接告诉 Agent 调整后的顺序，新清单将再次等待确认。
 
 ### 指定台词顺序
 
@@ -218,10 +228,44 @@ py -3 -m venv .venv
 
 图片文件名的排列顺序即最终拼接顺序。如果文件路径包含空格，请使用引号。
 
+### 自动定位字幕（可选 OCR）
+
+如果不使用具备图像分析能力的 Agent，也可以通过本地 [Tesseract OCR](https://github.com/tesseract-ocr/tesseract) 自动估计字幕范围。OCR 只用于定位和显示参考文字，不会重新生成字幕，也不会自动改变图片顺序。
+
+安装 Tesseract 及所需语言包（[官方安装说明](https://tesseract-ocr.github.io/tessdoc/Installation.html)）：
+
+- macOS（Homebrew）：`brew install tesseract tesseract-lang`
+- Debian / Ubuntu：`sudo apt install tesseract-ocr tesseract-ocr-eng tesseract-ocr-chi-sim tesseract-ocr-chi-tra`
+- Windows：参考官方安装说明中列出的安装程序，安装后将 Tesseract 可执行文件所在目录加入 PATH，并安装所需语言数据。
+
+运行 `tesseract --list-langs` 检查已安装的语言包；简体中文为 `chi_sim`，繁体中文为 `chi_tra`，英文为 `eng`。默认使用已安装的中英文语言包。
+
+**macOS / Linux：**
+
+```bash
+.venv/bin/python scripts/stack_subtitles.py first.png second.png third.png fourth.png --auto --plan
+.venv/bin/python scripts/stack_subtitles.py first.png second.png third.png fourth.png --auto -o result.png
+```
+
+**Windows（PowerShell）：**
+
+```powershell
+.\.venv\Scripts\python.exe scripts\stack_subtitles.py first.png second.png third.png fourth.png --auto --plan
+.\.venv\Scripts\python.exe scripts\stack_subtitles.py first.png second.png third.png fourth.png --auto -o result.png
+```
+
+第一条命令只显示拟定顺序和建议裁剪区间，不生成图片。第二条命令在保存前列出同样的方案，等待输入 `yes` 或「确认」；其他输入取消执行。如需显式选择简体中英文，可增加 `--ocr-lang chi_sim+eng`。
+
+请检查建议范围是否包含完整字幕；如果检测结果不可靠，程序会拒绝自动生成，或需要你改用 `--crops` 指定准确区间。手动模式也可以增加 `--confirm-order` 在生成前确认顺序，无需安装 Tesseract。
+
 ### 参数说明
 
 | 参数 | 用途 |
 | --- | --- |
+| `--auto` | 使用本地 OCR 估计字幕范围，默认等待用户确认 |
+| `--plan` | 仅显示顺序与裁剪计划，不生成图片 |
+| `--ocr-lang` | 指定 OCR 语言包，例如 `chi_sim+eng`（与 `--auto` 搭配） |
+| `--confirm-order` | 手动模式下也等待明确确认 |
 | `--strip-height` | 设置后续截图从底部保留的像素高度，默认为 145 |
 | `--crops` | 分别指定每张图片的垂直裁剪范围 |
 | `-o` / `--output` | 指定输出 PNG 的文件名或路径 |
@@ -234,14 +278,14 @@ python scripts/stack_subtitles.py first.png second.png third.png fourth.png --cr
 
 其中，`full` 表示完整保留第一张截图，`800:1080` 表示从原图纵向第 800 像素裁剪至第 1080 像素（不包含结束坐标）。
 
-如果需要裁去第一张截图的外围留边，也可以将 `full` 替换为实际裁剪坐标。
+如果需要裁去第一张截图的外围留边，也可以将 `full` 替换为实际裁剪坐标。`--auto`、`--strip-height` 和 `--crops` 互斥，请选择一种裁剪方式。
 
 不同视频的字幕位置可能不同，请根据实际画面调整参数，确保中英文字幕完整保留。
 
 ## 注意事项
 
 - 建议使用同一部影视作品、同一场景的连续截图，以获得更自然的拼接效果。
-- Python 脚本本身不会自动识别字幕位置，需要手动指定裁剪参数；使用 Agent Skill 时，可由具备图像分析能力的 Agent 判断字幕区域。
+- 自动定位依赖 Agent 的视觉能力或本地 OCR。复杂背景、特殊字体、短字幕以及缺失语言包时可能定位不准；请核对建议范围，必要时改用手动裁剪。
 - 只有在确认属于画面外的留边时，才应裁去首图的上下边缘。
 - 拼接过程不会生成、翻译或改写原有字幕。
 
@@ -252,6 +296,8 @@ python scripts/stack_subtitles.py first.png second.png third.png fourth.png --cr
 ```bash
 python -m unittest discover -s tests -v
 ```
+
+测试覆盖拼接顺序、裁剪、宽度统一、只预览不生成、取消和确认后的生成行为，以及 OCR 语言包可用时的自动定位。
 
 ## 许可证
 
